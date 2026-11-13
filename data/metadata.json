@@ -1,0 +1,13 @@
+{
+  "status": "Example generated for inspection; excluded from reported experiments",
+  "seed": 77777,
+  "part": 100,
+  "n": 600,
+  "rho": 0.4,
+  "anchor": 2.5,
+  "delta": 0,
+  "roles": {
+    "G": "latent generating group; not provided to GMM",
+    "C_star": "hard MAP label with true parameters"
+  }
+}

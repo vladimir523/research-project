@@ -1,0 +1,44 @@
+{
+  "source": "results/main.csv",
+  "rho": 0,
+  "delta": 0,
+  "repeats": 60,
+  "n_values": [
+    200,
+    600,
+    1800,
+    5400
+  ],
+  "fit": "unweighted least squares on all four means; no intercept",
+  "c_interval": "pointwise 95% t interval across whole seed vectors; df=59",
+  "kernel_integral": 1.8063945711372507,
+  "kernel_quadrature_error": 1.7095328752270376e-12,
+  "kernel_interval_expansion_difference": 2.220446049250313e-16,
+  "fits": [
+    {
+      "anchor": 1.0,
+      "c": 3.95913390060892,
+      "c_lo": 3.72319446231802,
+      "c_hi": 4.195073338899819,
+      "rmse": 0.0263742636143968,
+      "max_relative_deviation_percent": 18.604208754861126
+    },
+    {
+      "anchor": 2.5,
+      "c": 1.3654226783394485,
+      "c_lo": 1.2608681349775455,
+      "c_hi": 1.4699772217013516,
+      "rmse": 0.008899846352395052,
+      "max_relative_deviation_percent": 41.077010549013906
+    },
+    {
+      "anchor": 4.0,
+      "c": 0.22831383624669288,
+      "c_lo": 0.21247540139228877,
+      "c_hi": 0.244152271101097,
+      "rmse": 0.0010282752169871766,
+      "max_relative_deviation_percent": 39.32096717811208
+    }
+  ],
+  "interpretation": "descriptive approximation, not a proved rate for fitted GMM"
+}
