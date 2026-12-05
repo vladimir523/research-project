@@ -25,14 +25,15 @@ def compile_pdf(command, directory):
 def export_slides():
     from pypdf import PdfReader, PdfWriter
     reader = PdfReader(ROOT / "slides/main.pdf")
-    names = {1: "one_slide", 2: "literature_slide", 3: "problem_slide", 4: "method_slide",
-             5: "experiment1_slide", 6: "experiment2_slide", 7: "experiment3_slide", 8: "summary_slide"}
-    if len(reader.pages) != 9:
-        raise ValueError("Expected the nine-slide presentation.")
+    names = {1: "one_slide", 2: "problem_slide",
+             3: "experiment1_slide", 4: "experiment2_slide", 5: "experiment3_slide", 6: "wine_slide", 7: "summary_slide"}
+    if len(reader.pages) != 8:
+        raise ValueError("Expected the eight-slide presentation.")
     for page, name in names.items():
         writer = PdfWriter()
         writer.add_page(reader.pages[page])
-        with (ROOT / "slides" / (name+".pdf")).open("wb") as stream:
+        directory = "slides" if page == 1 else "slide_sources"
+        with (ROOT / directory / f"{name}.pdf").open("wb") as stream:
             writer.write(stream)
 
 
@@ -45,7 +46,7 @@ def main():
         if missing:
             parser.error("Missing LaTeX executables: "+", ".join(missing))
     for relative in ["code/make_example.py", "code/prepare_paper.py",
-                     "slides/make_idea_figure.py", "slides/make_experiment_figures.py"]:
+                     "code/wine_figure.py", "slide_sources/make_idea_figure.py", "slide_sources/make_experiment_figures.py"]:
         print("Running "+relative, flush=True)
         run_script(relative)
     if args.pdf:
