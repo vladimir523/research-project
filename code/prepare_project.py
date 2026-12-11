@@ -41,12 +41,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", action="store_true", help="also build article and slide PDFs; needs LaTeX")
     args = parser.parse_args()
+    has_slide_sources = (ROOT / "slide_sources").is_dir()
     if args.pdf:
-        missing = [name for name in ["pdflatex", "bibtex", "xelatex"] if not shutil.which(name)]
+        executables = ["pdflatex", "bibtex"]
+        if has_slide_sources:
+            executables.append("xelatex")
+        missing = [name for name in executables if not shutil.which(name)]
         if missing:
             parser.error("Missing LaTeX executables: "+", ".join(missing))
-    for relative in ["code/make_example.py", "code/prepare_paper.py",
-                     "code/wine_figure.py", "slide_sources/make_idea_figure.py", "slide_sources/make_experiment_figures.py"]:
+    scripts = ["code/make_example.py", "code/prepare_paper.py", "code/wine_figure.py"]
+    if has_slide_sources:
+        scripts.extend(["slide_sources/make_idea_figure.py", "slide_sources/make_experiment_figures.py"])
+    else:
+        print("Skipping presentation preparation: slide_sources/ is absent.", flush=True)
+    for relative in scripts:
         print("Running "+relative, flush=True)
         run_script(relative)
     if args.pdf:
@@ -54,9 +62,10 @@ def main():
         for command in [["pdflatex"]+options, ["bibtex", "main"],
                         ["pdflatex"]+options, ["pdflatex"]+options]:
             compile_pdf(command, "paper")
-        for _ in range(2):
-            compile_pdf(["xelatex"]+options, "slides")
-        export_slides()
+        if has_slide_sources:
+            for _ in range(2):
+                compile_pdf(["xelatex"]+options, "slides")
+            export_slides()
     print("Project materials rebuilt from saved results. Full GMM training was not run.")
 
 
