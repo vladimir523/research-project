@@ -1,0 +1,3 @@
+# Wine Quality
+
+Данные Paulo Cortez, António Cerdeira, Fernando Almeida, Telmo Matos и José Reis (2009). [UCI Wine Quality](https://doi.org/10.24432/C56S3T), лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Оригинальные CSV и winequality.names скопированы из локального архива набора. Преобразования в code/wine_experiment.py удаляют оценку качества, сводят повторы, исключают конфликтующие метки и добавляют индикатор типа по имени файла. Таблица results/wine/wine_split.csv содержит производные данные и предназначена для воспроизведения разбиения. Для этих данных применяются условия CC BY 4.0.
